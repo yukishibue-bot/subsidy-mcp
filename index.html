@@ -72,6 +72,42 @@
   </section>
 
   <section>
+    <h2>締切カレンダー</h2>
+    <p>締切のある公募は、カレンダーアプリで購読できます。GoogleカレンダーやOutlookの「URLで追加」に次のURLを貼ってください。公募データが更新されると、カレンダー側にも自動で反映されます。</p>
+    <table>
+      <tr><th>すべて</th><td><code>https://subsidy-mcp.vercel.app/calendar.ics</code></td></tr>
+      <tr><th>地域別（例: 東京都）</th><td><code>https://subsidy-mcp.vercel.app/calendar.ics?region=東京都</code></td></tr>
+      <tr><th>業種別（例: 飲食）</th><td><code>https://subsidy-mcp.vercel.app/calendar.ics?industry=飲食</code></td></tr>
+    </table>
+    <p>いま載せている公募は全国対象のものだけなので、地域・業種で絞っても全国分はすべて入ります。地域や業種に限った公募が増えたら、その分だけが届くようになります。</p>
+  </section>
+
+  <section>
+    <h2>ブラウザで試す</h2>
+    <p>登録なしで、このページから補助金の検索を試せます（試用は1日あたりの回数に上限があります）。</p>
+    <form id="ex-form">
+      <label>キーワード <input type="text" id="ex-kw" value="デジタル化"></label>
+      <button type="submit">検索する</button>
+    </form>
+    <pre id="ex-out" style="white-space:pre-wrap"></pre>
+    <script>
+      document.getElementById('ex-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const out = document.getElementById('ex-out');
+        out.textContent = '検索中…';
+        try {
+          const r = await fetch('/api/explore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool: 'search_subsidies', arguments: { keyword: document.getElementById('ex-kw').value } }) });
+          const data = await r.json();
+          const item = data && data.result && data.result.content && data.result.content[0];
+          out.textContent = item ? item.text : JSON.stringify(data);
+        } catch (err) {
+          out.textContent = '接続できませんでした。時間をおいてお試しください。';
+        }
+      });
+    </script>
+  </section>
+
+  <section>
     <h2>AIへの組み込み方</h2>
     <p>MCP（Model Context Protocol）に対応したAIクライアントから、リモートサーバーとして接続します。</p>
     <ol class="steps">

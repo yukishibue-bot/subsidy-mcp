@@ -67,4 +67,25 @@ const bad = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { n
 assert.equal(JSON.parse(bad.result.content[0].text).error, "invalid_argument");
 console.log("tools/call (invalid argument): OK");
 
+// 締切カレンダー（.ics）: 締切のある公募だけが終日イベントになる。
+import { buildCalendarICS } from "../lib/calendar.js";
+const ics = buildCalendarICS(
+  [
+    { name: "テスト補助金A", agency: "テスト省", target: "中小企業", summary: "IT導入を支援", deadline: "2027-01-31", url: "https://example.com/a", checked_at: "2026-12-26" },
+    { name: "テスト補助金B", agency: "テスト県", target: "小規模事業者", summary: "販路開拓を支援", deadline: "2027-06-30", url: "https://example.com/b", checked_at: "2026-12-26" },
+    { name: "テスト補助金C", agency: "テスト市", target: "中小企業", summary: "設備投資を支援", deadline: "", url: "https://example.com/c", checked_at: "2026-12-26" },
+  ],
+  { now: new Date("2026-12-27T00:00:00Z") },
+);
+assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+assert.ok(ics.includes("DTSTART;VALUE=DATE:20270131"));
+assert.ok(ics.includes("【締切】テスト補助金A"));
+assert.ok(ics.includes("\r\n"));
+const icsIndustry = buildCalendarICS(
+  [{ name: "テスト補助金A", agency: "テスト省", target: "中小企業", summary: "IT導入を支援", deadline: "2027-01-31", url: "https://example.com/a", checked_at: "2026-12-26" }],
+  { industry: "飲食" },
+);
+assert.equal((icsIndustry.match(/BEGIN:VEVENT/g) || []).length, 0);
+console.log("calendar ics: OK");
+
 console.log("ALL TESTS PASSED");

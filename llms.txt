@@ -14,6 +14,8 @@
 - 中小企業庁などの公募公式ページ（データセットの確認日つき）、経済産業省 gBizINFO
 ## 接続
 - https://subsidy-mcp.vercel.app/mcp （streamable-http）
+## 締切カレンダー
+- https://subsidy-mcp.vercel.app/calendar.ics （.ics形式。地域は ?region=、業種は ?industry= で絞れる）
 ## 無料キー
 - キーなしで1日10回まで。GitHubログインで無料キーを取ると月100回まで: https://payroll-mcp.vercel.app/keys
 ## 関連ツール

@@ -32,6 +32,16 @@ Claude Desktop / Cursor / Cline などのMCPクライアントの設定に、次
 
 無料キーを使う場合は、リクエストヘッダーに `Authorization: Bearer <キー>` を付けてください。キーの発行はこちら（3サーバー共通）: https://payroll-mcp.vercel.app/keys
 
+## 締切カレンダー（.ics）
+
+締切のある公募は、カレンダーアプリで購読できます（GoogleカレンダーやOutlookの「URLで追加」に貼るだけです）。公募データの更新は自動で反映されます。
+
+- すべて: https://subsidy-mcp.vercel.app/calendar.ics
+- 地域別（例）: https://subsidy-mcp.vercel.app/calendar.ics?region=東京都
+- 業種別（例）: https://subsidy-mcp.vercel.app/calendar.ics?industry=飲食
+
+いまの公募データは全国対象のみのため、地域で絞っても全国分はすべて入ります。業種は公募の本文にその語が含まれるものだけに絞ります。
+
 ## 使い方の例
 
 プロンプト例: 「デジタル化の補助金で、締切が近いものを教えて」
