@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/api/mcp","source":"/mcp"},{"destination":"/api/calendar","source":"/calendar.ics"}]}
+{"rewrites":[{"destination":"/api/mcp","source":"/mcp"},{"destination":"/api/calendar","source":"/calendar.ics"},{"destination":"/tool.html","source":"/tool"}]}

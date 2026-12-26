@@ -16,6 +16,8 @@
 - https://subsidy-mcp.vercel.app/mcp （streamable-http）
 ## 締切カレンダー
 - https://subsidy-mcp.vercel.app/calendar.ics （.ics形式。地域は ?region=、業種は ?industry= で絞れる）
+## 無料Webツール
+- https://subsidy-mcp.vercel.app/tool （所在地と業種から今月締切の公募を探す。無料キーで監視リスト登録もできる）
 ## 無料キー
 - キーなしで1日10回まで。GitHubログインで無料キーを取ると月100回まで: https://payroll-mcp.vercel.app/keys
 ## 関連ツール

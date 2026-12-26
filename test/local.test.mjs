@@ -88,4 +88,22 @@ const icsIndustry = buildCalendarICS(
 assert.equal((icsIndustry.match(/BEGIN:VEVENT/g) || []).length, 0);
 console.log("calendar ics: OK");
 
+// 無料Webツール（3-4）の絞り込み: 今月締切と次に近い公募に分かれる。
+import { filterProgramsForTool } from "../lib/tool.js";
+const toolOut = filterProgramsForTool(
+  [
+    { name: "今月締切", agency: "テスト省", target: "中小企業", summary: "設備投資", deadline: "2026-12-31", url: "https://example.com/a", checked_at: "2026-12-26" },
+    { name: "来月締切", agency: "テスト省", target: "中小企業", summary: "設備投資", deadline: "2027-01-07", url: "https://example.com/b", checked_at: "2026-12-26" },
+    { name: "締切なし", agency: "テスト省", target: "中小企業", summary: "設備投資", deadline: "", url: "https://example.com/c", checked_at: "2026-12-26" },
+    { name: "業種ちがい", agency: "テスト省", target: "中小企業", summary: "医療向け", deadline: "2026-12-31", url: "https://example.com/d", checked_at: "2026-12-26" },
+  ],
+  { industry: "設備", now: new Date("2026-12-27T00:00:00+09:00") },
+);
+assert.equal(toolOut.this_month.length, 1);
+assert.equal(toolOut.this_month[0].name, "今月締切");
+assert.equal(toolOut.upcoming.length, 1);
+assert.equal(toolOut.upcoming[0].name, "来月締切");
+assert.equal(toolOut.undated_count, 1);
+console.log("web tool filter: OK");
+
 console.log("ALL TESTS PASSED");

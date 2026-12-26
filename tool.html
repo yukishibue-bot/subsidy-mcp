@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補助金・締切の無料Webツール｜所在地と業種から今月締切の公募を探す</title>
+<meta name="description" content="会社の所在地と業種を入れるだけで、今月締切の補助金・助成金の公募が出る無料Webツール。無料キーを入れると、条件を監視リストに登録して締切カレンダーで受け取れます。提供: Studio Nova">
+<style>
+  :root { --ink:#1a1d21; --sub:#5a6068; --line:#e3e6ea; --accent:#0b6e4f; --bg:#ffffff; --panel:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 8px; }
+  .badge { display:inline-block; font-size:12px; letter-spacing:.08em; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 12px; margin-bottom:18px; }
+  h1 { font-size: 30px; line-height:1.4; margin: 0 0 14px; }
+  .lead { font-size: 16px; color: var(--sub); margin: 0 0 8px; }
+  section { padding: 30px 0 6px; }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+  label { display:block; font-size:14px; margin-bottom:12px; }
+  input[type="text"], input[type="password"] { width:100%; max-width:420px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 22px; font-size:15px; cursor:pointer; }
+  .item { border:1px solid var(--line); border-radius:10px; padding:16px 18px; background:var(--panel); margin-bottom:12px; }
+  .item h3 { margin:0 0 4px; font-size:16px; }
+  .item p { margin:0; font-size:14px; color:var(--sub); }
+  .deadline { color:#b3261e; font-weight:600; }
+  .note { font-size:13px; color:var(--sub); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:13px; background:var(--panel); padding:1px 6px; border-radius:4px; word-break:break-all; }
+  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">無料Webツール</span>
+    <h1>所在地と業種から、<br>今月締切の補助金を探す。</h1>
+    <p class="lead">会社の所在地と業種を入れるだけで、締切が近い公募が出ます。載せるのは公式ページで確認した公募だけです。無料キーを入れると、入れた条件を監視リストに登録でき、締切カレンダーで受け取れます。</p>
+  </header>
+
+  <section>
+    <form id="tool-form">
+      <label>所在地（都道府県） <input type="text" id="f-region" placeholder="例: 東京都"></label>
+      <label>業種 <input type="text" id="f-industry" placeholder="例: 飲食、小売、製造"></label>
+      <label>無料キー（任意・監視リストの登録に使います） <input type="password" id="f-key" placeholder="lmcp_live_..." autocomplete="off"></label>
+      <button type="submit">探す</button>
+      <p class="note">キーは <a href="https://payroll-mcp.vercel.app/keys">GitHubログインで無料発行</a>できます（3サーバー共通）。キーなしでも検索は使えます。</p>
+    </form>
+  </section>
+
+  <section id="result" hidden>
+    <h2>結果</h2>
+    <div id="watch-out"></div>
+    <h3>今月の締切</h3>
+    <div id="this-month"></div>
+    <h3>次に近い締切</h3>
+    <div id="upcoming"></div>
+    <p class="note" id="meta-out"></p>
+  </section>
+
+  <footer>
+    運営: Studio Nova<br>
+    公募の内容・締切は変わることがあります。申請の前に、必ず各公募の公式ページと公募要領で最新情報をご確認ください。<br>
+    <a href="/">補助金・締切MCPのトップへ</a>
+  </footer>
+</div>
+<script>
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function itemHtml(p) {
+    return '<div class="item"><h3>' + esc(p.name) + '</h3>' +
+      '<p><span class="deadline">締切: ' + esc(p.deadline || '未公表') + '</span><br>' +
+      '実施機関: ' + esc(p.agency) + '<br>対象: ' + esc(p.target) + '<br>' + esc(p.summary) + '<br>' +
+      '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">公式ページ</a>（確認日: ' + esc(p.checked_at) + '）</p></div>';
+  }
+  document.getElementById('tool-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const section = document.getElementById('result');
+    section.hidden = false;
+    document.getElementById('this-month').innerHTML = '<p>検索中…</p>';
+    document.getElementById('upcoming').innerHTML = '';
+    document.getElementById('watch-out').innerHTML = '';
+    try {
+      const r = await fetch('/api/tool', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          region: document.getElementById('f-region').value,
+          industry: document.getElementById('f-industry').value,
+          api_key: document.getElementById('f-key').value,
+        }),
+      });
+      const data = await r.json();
+      document.getElementById('this-month').innerHTML =
+        data.this_month.length ? data.this_month.map(itemHtml).join('') : '<p>今月締切の公募はありませんでした。</p>';
+      document.getElementById('upcoming').innerHTML =
+        data.upcoming.length ? data.upcoming.map(itemHtml).join('') : '<p>次に近い締切の公募はありませんでした。</p>';
+      if (data.watch) {
+        let html = '<p>' + esc(data.watch.detail) + '</p>';
+        if (data.watch.calendar_url) {
+          html += '<p>締切カレンダーのURL: <code>' + esc(data.watch.calendar_url) + '</code></p>';
+        }
+        document.getElementById('watch-out').innerHTML = html;
+      }
+      document.getElementById('meta-out').textContent =
+        '公募データの確認日: ' + (data.updated_at || '') + '／締切の無い公募が ' + data.undated_count + ' 件あります（次回公募の案内待ちなど）。';
+    } catch (err) {
+      document.getElementById('this-month').innerHTML = '<p>接続できませんでした。時間をおいてお試しください。</p>';
+    }
+  });
+</script>
+</body>
+</html>
