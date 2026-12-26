@@ -1,5 +1,7 @@
 # subsidy-mcp（補助金の締切監視（日本））
 
+Glama掲載: [https://glama.ai/mcp/connectors/io.github.yukishibue-bot/subsidy-mcp](https://glama.ai/mcp/connectors/io.github.yukishibue-bot/subsidy-mcp)（ブラウザ上のInspectorでそのまま試せます）
+
 補助金・助成金の公募は数が多く、締切を見落としがちです。subsidy-mcp は、日本の公募を検索して締切の近いものを返し、法人ごとの公的な実績も照会できます。キーなしで1日10回、GitHubで無料キーを取ると月100回まで使えます。
 
 提供: Studio Nova
