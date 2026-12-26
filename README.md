@@ -47,6 +47,16 @@ Claude Desktop / Cursor / Cline などのMCPクライアントの設定に、次
 所在地と業種を入れるだけで、今月締切の公募が出る無料Webツール: https://subsidy-mcp.vercel.app/tool
 無料キーを入れると、入れた条件が監視リストに登録され、その条件の締切カレンダー（購読URL）が返ります。
 
+## 埋め込みウィジェット
+
+パートナーサイト向けに、締切情報をそのまま貼れるウィジェットがあります。貼るのは1行だけで、更新は自動です。
+
+```html
+<script src="https://subsidy-mcp.vercel.app/widget.js" async></script>
+```
+
+地域・業種の絞り込みは `data-region` / `data-industry` で指定します。表示見本: https://subsidy-mcp.vercel.app/sample （架空の税理士事務所のページ）
+
 ## 使い方の例
 
 プロンプト例: 「デジタル化の補助金で、締切が近いものを教えて」

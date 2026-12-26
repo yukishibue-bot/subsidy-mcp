@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見本ページ｜ウィジェットを貼った士業サイトの表示例（サンプル税理士事務所）</title>
+<meta name="description" content="補助金・締切ウィジェットを士業サイトに貼った場合の表示見本です。事務所名は架空のものです。提供: Studio Nova">
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color:#22262b; background:#f4f2ec; line-height:1.8; }
+  .sample-bar { background:#b3261e; color:#fff; font-size:13px; text-align:center; padding:8px 12px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header.site { background:#2e4053; color:#fff; padding: 28px 0; }
+  header.site .name { font-size: 24px; font-weight: 700; margin: 0; }
+  header.site .tag { font-size: 13px; opacity:.85; margin: 4px 0 0; }
+  main { padding: 28px 0 40px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  h2 { font-size: 19px; border-left: 5px solid #2e4053; padding-left: 10px; margin: 0 0 12px; }
+  p { font-size: 15px; }
+  footer.site { background:#2e4053; color:#fff; font-size: 12px; padding: 18px 0; }
+  a { color: #0b6e4f; }
+</style>
+</head>
+<body>
+<div class="sample-bar">これは表示見本のページです。事務所名は架空のもので、実在の事務所ではありません。</div>
+<header class="site">
+  <div class="wrap">
+    <p class="name">サンプル税理士事務所</p>
+    <p class="tag">中小企業の税務・会計と、補助金の活用を支援します</p>
+  </div>
+</header>
+<main>
+  <div class="wrap cols">
+    <div>
+      <h2>ごあいさつ</h2>
+      <p>サンプル税理士事務所は、中小企業・小規模事業者の税務と会計を支援する事務所です（このページは表示見本のため、事務所の紹介文は仮のものです）。</p>
+      <p>補助金は、使える時期に気づけるかどうかで差がつきます。右の「補助金・助成金の締切」は自動で更新されるため、締切の見落とし防止にお役立てください。</p>
+      <h2>お問い合わせ</h2>
+      <p>ご相談はお電話またはメールで受け付けています（見本ページのため、連絡先は表示していません）。</p>
+    </div>
+    <div>
+      <h2>補助金の締切情報</h2>
+      <p>次の1行を貼るだけで、この枠が表示されます。更新は自動です。</p>
+      <script src="https://subsidy-mcp.vercel.app/widget.js" async></script>
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">サンプル税理士事務所（架空）｜締切情報の提供: Studio Nova</div>
+</footer>
+</body>
+</html>

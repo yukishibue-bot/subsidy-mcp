@@ -106,4 +106,19 @@ assert.equal(toolOut.upcoming[0].name, "来月締切");
 assert.equal(toolOut.undated_count, 1);
 console.log("web tool filter: OK");
 
+// 埋め込みウィジェット（3-5）の選定: 90日以内の締切だけが近い順に出る。
+import { selectWidgetItems } from "../lib/widget.js";
+const wItems = selectWidgetItems(
+  [
+    { name: "近い", agency: "a", target: "t", summary: "s", deadline: "2027-01-07", url: "https://example.com/1", checked_at: "2026-12-26" },
+    { name: "遠い", agency: "a", target: "t", summary: "s", deadline: "2027-06-30", url: "https://example.com/2", checked_at: "2026-12-26" },
+    { name: "過ぎた", agency: "a", target: "t", summary: "s", deadline: "2026-12-01", url: "https://example.com/3", checked_at: "2026-12-26" },
+    { name: "なし", agency: "a", target: "t", summary: "s", deadline: "", url: "https://example.com/4", checked_at: "2026-12-26" },
+  ],
+  { now: new Date("2026-12-27T00:00:00+09:00") },
+);
+assert.equal(wItems.length, 1);
+assert.equal(wItems[0].name, "近い");
+console.log("widget items: OK");
+
 console.log("ALL TESTS PASSED");

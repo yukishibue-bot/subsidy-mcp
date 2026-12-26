@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補助金・助成金の締切｜Studio Nova</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; color:#1a1d21; background:#ffffff; line-height:1.6; }
+  .box { padding: 14px 16px; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color:#5a6068; margin: 0 0 12px; }
+  .item { border-top: 1px solid #e3e6ea; padding: 10px 0; }
+  .item:first-of-type { border-top: 0; }
+  .name { font-size: 14px; font-weight: 600; margin: 0; }
+  .meta { font-size: 12px; color:#5a6068; margin: 2px 0 0; }
+  .deadline { color:#b3261e; font-weight: 600; }
+  .empty { font-size: 13px; color:#5a6068; }
+  footer { border-top: 1px solid #e3e6ea; margin-top: 10px; padding-top: 8px; font-size: 12px; color:#5a6068; }
+  a { color: #0b6e4f; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>補助金・助成金の締切</h1>
+  <p class="sub" id="cond">締切が近い順に表示します。</p>
+  <div id="list"><p class="empty">読み込み中…</p></div>
+  <footer>
+    提供: <a href="https://subsidy-mcp.vercel.app/" target="_blank" rel="noopener">Studio Nova（補助金・締切MCP）</a><br>
+    締切・条件は変わることがあります。申請前に各公募の公式ページでご確認ください。
+  </footer>
+</div>
+<script>
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  const params = new URLSearchParams(location.search);
+  const region = params.get('region') || '';
+  const industry = params.get('industry') || '';
+  if (region || industry) {
+    document.getElementById('cond').textContent = '条件: ' + [region, industry].filter(Boolean).join('・') + '（締切が近い順）';
+  }
+  fetch('/api/widget?region=' + encodeURIComponent(region) + '&industry=' + encodeURIComponent(industry))
+    .then((r) => r.json())
+    .then((data) => {
+      const list = document.getElementById('list');
+      if (!data.items || !data.items.length) {
+        list.innerHTML = '<p class="empty">直近90日以内に締切を迎える公募は、いま登録されていません。</p>';
+        return;
+      }
+      list.innerHTML = data.items.map((p) =>
+        '<div class="item"><p class="name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></p>' +
+        '<p class="meta"><span class="deadline">締切: ' + esc(p.deadline) + '</span>／対象: ' + esc(p.target) + '</p></div>'
+      ).join('');
+    })
+    .catch(() => {
+      document.getElementById('list').innerHTML = '<p class="empty">読み込めませんでした。</p>';
+    });
+</script>
+</body>
+</html>
