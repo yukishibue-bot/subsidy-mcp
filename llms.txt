@@ -1,0 +1,23 @@
+# subsidy-mcp
+> 日本の補助金・助成金の公募検索と締切確認のMCPサーバー。
+## 使うとき
+- 地域・業種・金額から使えそうな公募を探すとき
+- 締切が近い公募を確かめるとき
+- 会社の公的な実績（過去の採択など）を見たいとき
+## 使わないとき
+- 申請書の作成や採択の見込みの判断（申請支援の専門家に確認する）
+## ツール
+- search_subsidies: 条件から公募を検索する
+- check_deadlines: 締切が近い公募を返す
+- lookup_company_subsidies: 法人番号から、その会社の公的な実績（補助金・調達・表彰）を照会する
+## 出典
+- 中小企業庁などの公募公式ページ（データセットの確認日つき）、経済産業省 gBizINFO
+## 接続
+- https://subsidy-mcp.vercel.app/mcp （streamable-http）
+## 無料キー
+- キーなしで1日10回まで。GitHubログインで無料キーを取ると月100回まで: https://payroll-mcp.vercel.app/keys
+## 関連ツール
+- houjin-fact-mcp（取引先の確認）: https://houjin-fact-mcp.vercel.app/
+- payroll-mcp（給与・社会保険の確定計算）: https://payroll-mcp.vercel.app/
+## 提供
+- Studio Nova
