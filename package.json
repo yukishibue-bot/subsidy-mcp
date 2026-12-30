@@ -1,1 +1,1 @@
-{"description":"補助金・助成金の横断検索と締切監視のためのMCPサーバー（gBizINFO＋公募データセット）","name":"subsidy-mcp","private":true,"scripts":{"test":"node test/local.test.mjs"},"type":"module","version":"0.1.0"}
+{"description":"補助金・助成金の横断検索と締切監視のためのMCPサーバー（gBizINFO＋公募データセット）","name":"subsidy-mcp","private":true,"license":"MIT","scripts":{"test":"node test/local.test.mjs"},"type":"module","version":"0.1.0"}

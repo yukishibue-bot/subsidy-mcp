@@ -86,3 +86,7 @@ Claude Desktop / Cursor / Cline などのMCPクライアントの設定に、次
 ```bash
 npm test   # ローカルテスト（実APIには接続しません）
 ```
+
+## ライセンス
+
+MIT License（[LICENSE](LICENSE) 参照）
